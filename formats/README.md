@@ -126,6 +126,40 @@ or confirmed.
 
 **Not yet checked:** stray-light ghost levels (a ray-split trace), and anything off axis.
 
+### Pictures
+
+[`images/ns/`](../images/ns) holds four pictures per model, rendered by OpticStudio through its API by
+[`scripts/make_ns_pictures.py`](../scripts/make_ns_pictures.py), and a
+[contact sheet](../images/ns/contact_sheet.png) of all seven:
+
+1. **`<model>_1_side.png`:** side view, 20 collimated rays focusing on the retina.
+2. **`<model>_2_stray.png`:** the same with ray splitting on: the reflections leaving each face,
+   cornea first, which is what stray-light work starts from.
+3. **`<model>_3_shaded.png`:** a semi-transparent shaded view from the front, for orientation.
+4. **`<model>_4_fovea.png`:** irradiance at the fovea (log scale) and the encircled power, from a flat
+   1.2 mm detector with 5 µm pixels added in memory, 200,000 rays.
+
+![Arizona eye, 0 D: side view](../images/ns/arizona-eye-0D_1_side.png)
+![Arizona eye, 0 D: reflections with ray splitting on](../images/ns/arizona-eye-0D_2_stray.png)
+![Arizona eye, 0 D: fovea irradiance and encircled power](../images/ns/arizona-eye-0D_4_fovea.png)
+
+Fovea numbers for a 1 W collimated source over the 4 mm pupil, on axis
+([`summary.json`](../images/ns/summary.json); peaks vary by a few per cent between runs):
+
+| Model | RMS spot | 80 % of power within | Peak irradiance |
+|---|---|---|---|
+| Le Grand, relaxed | 25.0 µm | 35.9 µm | about 3,200 W/mm² |
+| Le Grand, accommodated | 191 µm | 250 µm | about 4 W/mm² |
+| Arizona, 0 D | 14.0 µm | 17.9 µm | about 6,500 W/mm² |
+| Arizona, 2 D | 52.1 µm | 64.9 µm | about 48 W/mm² |
+| Arizona, 4 D | 90.3 µm | 111 µm | about 16 W/mm² |
+| Arizona, 6 D | 126 µm | 155 µm | about 10 W/mm² |
+| Wide-angle eye (543 nm) | 14.7 µm | 15.8 µm | about 6,400 W/mm² |
+
+The peaks of the two sharpest eyes are limited by the 5 µm pixels. The vitreous is drawn as a
+cylinder capped by the retina: the Standard Lens object's flat edge, not anatomy; it does not change
+the trace.
+
 ## CODE V (`.seq`)
 
 - Run with `IN <file>.seq`. Each file starts a new lens (`LEN NEW`), sets a 4 mm entrance pupil

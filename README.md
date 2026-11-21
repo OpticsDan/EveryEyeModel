@@ -42,7 +42,8 @@ Every model is also ready to load, generated from the tables in `data/`:
   pupil, real ray aiming.
 - **Zemax OpticStudio, non-sequential:** [`.zmx` files](formats/zemax-ns) for stray-light work and
   retinal irradiance: the eye as solids, an absorbing iris, a scattering retina and a detector on it.
-  Needs OpticStudio Professional or Premium.
+  Needs OpticStudio Professional or Premium. Layouts and fovea spot maps for each are in
+  [`images/ns/`](images/ns).
 - **CODE V:** [`.seq` files](formats/codev) with a private glass per medium, exact at the published
   wavelengths.
 
